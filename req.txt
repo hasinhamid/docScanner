@@ -1,0 +1,2 @@
+language: python 3.12
+lib : numpy 2.4.3 , opencv 4.13.0.92
