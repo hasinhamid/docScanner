@@ -25,6 +25,6 @@ if __name__ == "__main__":
             img =pro(img)
         
             # save output
-            #save_path = os.path.join(output_folder, "scaned_" + filename)
-            #cv.imwrite(save_path, img)
+            save_path = os.path.join(output_folder, "scaned_" + filename)
+            cv.imwrite(save_path, img)
 

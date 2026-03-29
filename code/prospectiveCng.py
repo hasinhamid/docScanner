@@ -1,7 +1,7 @@
 
 import numpy as np
 import cv2 as cv
-from transform import order_points
+from .transform import order_points
 
 def four_point_transform(image, pts):
 	# obtain a consistent order of the points and unpack them

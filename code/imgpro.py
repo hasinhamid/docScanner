@@ -13,8 +13,9 @@ def getScanned(img):
 
     kernel = np.ones((3,3), np.uint8)
     edge = cv.morphologyEx(edge, cv.MORPH_CLOSE, kernel) #to fill gaps that distrups contour finding
-    cv.imshow("Edge",edge)
-    cv.waitKey(0)
+    #if u want to see the process uncmnt the below lines
+    #cv.imshow("Edge",edge)
+    #cv.waitKey(0)
     cntr,_ = cv.findContours(edge,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE)
     cntr= sorted(cntr,key=cv.contourArea,reverse=True)
     docedge= None
@@ -23,13 +24,19 @@ def getScanned(img):
         approx= cv.approxPolyDP(cnt,0.1*perimater,True)
         if len(approx)==4:
             docedge= approx
-            cv.imshow("Contour",cv.polylines(img.copy(),[docedge],True,(0,255,0),3))
-            cv.waitKey(0)
+
+            #if u want to see the process uncmnt the below lines
+            #cv.imshow("Contour",cv.polylines(img.copy(),[docedge],True,(0,255,0),3))
+            #cv.waitKey(0)
             break
     return docedge
     
 
+#just for checking this file
 if __name__ == "__main__":
-    getScanned("/mnt/cs/codes/Projects/docScanner/input/Untitled.jpeg")
+    img= cv.imread("inputimage") #enter image path  
+    if img is None:
+        raise ValueError("Unable to read image.")
+    getScanned(img)  
     cv.waitKey(0)
     cv.destroyAllWindows()
